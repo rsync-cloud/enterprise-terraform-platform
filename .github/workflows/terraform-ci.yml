@@ -30,12 +30,18 @@ jobs:
     strategy:
       matrix:
         directory:
-          - .
-          - bootstrap
           - modules/vpc
-          - modules/s3
+          - modules/security-group
           - modules/iam
           - modules/kms
+          - modules/s3
+          - modules/eks
+          - modules/rds
+          - modules/route53
+          - modules/acm
+          - modules/cloudwatch
+          - modules/secrets-manager
+          - bootstrap
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -83,9 +89,10 @@ jobs:
           quiet: true
           soft_fail: true
 
+  # The deploy job is a placeholder – it will only run when AWS_ACCOUNT_ID secret is set
   deploy-dev:
     name: Deploy to Dev (Example)
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && secrets.AWS_ACCOUNT_ID != ''
     needs: [validate, security]
     runs-on: ubuntu-latest
     environment:
