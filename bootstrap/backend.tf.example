@@ -1,0 +1,11 @@
+# Copy this file to environments/<env>/backend.tf after bootstrapping.
+terraform {
+  backend "s3" {
+    bucket         = "CHANGE-ME"
+    key            = "dev/terraform.tfstate"
+    region         = "us-east-1"
+    dynamodb_table = "terraform-locks"
+    encrypt        = true
+    kms_key_id     = "arn:aws:kms:us-east-1:123456789012:key/abcdef12-3456-7890-abcd-ef1234567890"
+  }
+}

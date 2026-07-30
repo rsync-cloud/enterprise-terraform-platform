@@ -1,0 +1,12 @@
+aws_region         = "us-east-1"
+state_bucket_name  = "rsync-cloud-terraform-state"   # MUST be globally unique
+dynamodb_table_name = "terraform-locks"
+github_org          = "rsync-cloud"
+github_repo         = "enterprise-terraform-platform"
+create_github_oidc_role = true
+
+tags = {
+  Project     = "enterprise-terraform-platform"
+  ManagedBy   = "Terraform"
+  Environment = "bootstrap"
+}
