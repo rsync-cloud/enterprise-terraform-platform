@@ -19,7 +19,6 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  id-token: write
   contents: read
   pull-requests: write
 
@@ -88,36 +87,3 @@ jobs:
           directory: .
           quiet: true
           soft_fail: true
-
-  # The deploy job is a placeholder – it will only run when AWS_ACCOUNT_ID secret is set
-  deploy-dev:
-    name: Deploy to Dev (Example)
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && secrets.AWS_ACCOUNT_ID != ''
-    needs: [validate, security]
-    runs-on: ubuntu-latest
-    environment:
-      name: dev
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Configure AWS Credentials via OIDC
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/github-actions-terraform
-          aws-region: us-east-1
-
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: 1.13.0
-
-      - name: Terraform Init
-        run: terraform init
-        working-directory: environments/dev
-
-      - name: Terraform Plan
-        run: terraform plan
-        working-directory: environments/dev
-        env:
-          TF_VAR_environment: dev
